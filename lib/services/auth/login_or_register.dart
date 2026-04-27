@@ -1,6 +1,9 @@
 
 
+import 'package:chat_sus_algo/uipages/register_page.dart';
 import 'package:flutter/cupertino.dart';
+
+import '../../uipages/login_page.dart';
 
 class LoginOrRegister extends StatefulWidget {
   const LoginOrRegister({super.key});
@@ -22,7 +25,10 @@ class _LoginOrRegisterState extends State<LoginOrRegister> {
   @override
   Widget build(BuildContext context) {
     if (showLoginPage) {
-      return LoginPage
+      return LoginPage(onTap: togglePage);
+    }else {
+      return RegisterPage(onTap: togglePage);
+
     }
   }
 }
