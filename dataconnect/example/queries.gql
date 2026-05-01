@@ -1,0 +1,36 @@
+mutation CreateUser($username: String!, $email: String!, $passwordHash: String!, $createdAt: Timestamp!) @auth(level: PUBLIC, insecureReason: "This operation is for new user registration and does not expose sensitive data.") {
+  user_insert(data: {username: $username, email: $email, passwordHash: $passwordHash, createdAt: $createdAt})
+}
+
+query GetMyProfile @auth(level: USER) {
+  user(key: {id_expr: "auth.uid"}) {
+    id
+    username
+    email
+    displayName
+    photoUrl
+    lastOnline
+  }
+}
+
+mutation SendMessageToChat($chatId: UUID!, $content: String!) @auth(level: USER) {
+  message_insert(data: {
+    chatId: $chatId,
+    senderId_expr: "auth.uid",
+    content: $content,
+    sentAt_expr: "request.time"
+  })
+}
+
+query GetChatMessages($chatId: UUID!) @auth(level: USER) {
+  messages(where: {chatId: {eq: $chatId}}, orderBy: [{sentAt: ASC}]) {
+    id
+    content
+    sentAt
+    sender {
+      id
+      displayName
+      username
+    }
+  }
+}

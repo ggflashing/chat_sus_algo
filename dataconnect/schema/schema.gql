@@ -1,0 +1,38 @@
+type User @table {
+  username: String!
+  email: String!
+  passwordHash: String!
+  createdAt: Timestamp!
+  displayName: String
+  photoUrl: String
+  lastOnline: Timestamp
+}
+
+type Friendship @table(key: ["user1", "user2"]) {
+  user1: User!
+  user2: User!
+  status: String!
+  createdAt: Timestamp!
+}
+
+type Chat @table {
+  type: String!
+  createdAt: Timestamp!
+  name: String
+  photoUrl: String
+}
+
+type Message @table {
+  chat: Chat!
+  sender: User!
+  content: String!
+  sentAt: Timestamp!
+  readAt: Timestamp
+}
+
+type ChatMembership @table(key: ["chat", "user"]) {
+  chat: Chat!
+  user: User!
+  joinedAt: Timestamp!
+  isAdmin: Boolean
+}

@@ -1,0 +1,94 @@
+mutation CreateDemoData @transaction @auth(level: PUBLIC, insecureReason: "Seed data is publicly accessible for demo purposes.") {
+  user_insertMany(data: [
+    {
+      id: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+      username: "chatty_user",
+      email: "chatty@example.com",
+      passwordHash: "hashed_password_1",
+      createdAt: "2023-01-01T10:00:00Z",
+      displayName: "Chatty User",
+      photoUrl: "https://example.com/photos/chatty.jpg"
+    },
+    {
+      id: "b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a22",
+      username: "friendly_dev",
+      email: "friendly@example.com",
+      passwordHash: "hashed_password_2",
+      createdAt: "2023-01-02T11:00:00Z",
+      displayName: "Friendly Dev",
+      photoUrl: "https://example.com/photos/friendly.jpg"
+    }
+  ])
+  chat_insertMany(data: [
+    {
+      id: "c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a33",
+      type: "private",
+      createdAt: "2023-01-03T12:00:00Z",
+      name: "Private Chat 1"
+    },
+    {
+      id: "d0eebc99-9c0b-4ef8-bb6d-6bb9bd380a44",
+      type: "group",
+      createdAt: "2023-01-04T13:00:00Z",
+      name: "Dev Team Chat",
+      photoUrl: "https://example.com/photos/dev_group.jpg"
+    }
+  ])
+  chatMembership_insertMany(data: [
+    {
+      chatId: "c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a33",
+      userId: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+      joinedAt: "2023-01-03T12:05:00Z",
+      isAdmin: true
+    },
+    {
+      chatId: "c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a33",
+      userId: "b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a22",
+      joinedAt: "2023-01-03T12:06:00Z",
+      isAdmin: false
+    },
+    {
+      chatId: "d0eebc99-9c0b-4ef8-bb6d-6bb9bd380a44",
+      userId: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+      joinedAt: "2023-01-04T13:05:00Z",
+      isAdmin: false
+    },
+    {
+      chatId: "d0eebc99-9c0b-4ef8-bb6d-6bb9bd380a44",
+      userId: "b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a22",
+      joinedAt: "2023-01-04T13:06:00Z",
+      isAdmin: true
+    }
+  ])
+  message_insertMany(data: [
+    {
+      id: "e0eebc99-9c0b-4ef8-bb6d-6bb9bd380a55",
+      chatId: "c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a33",
+      senderId: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+      content: "Hello from Chatty User!",
+      sentAt: "2023-01-03T12:10:00Z"
+    },
+    {
+      id: "f0eebc99-9c0b-4ef8-bb6d-6bb9bd380a66",
+      chatId: "c0eebc99-9c0b-4ef8-bb6d-6bb9bd380a33",
+      senderId: "b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a22",
+      content: "Hi Chatty, nice to chat!",
+      sentAt: "2023-01-03T12:11:00Z"
+    },
+    {
+      id: "10eebc99-9c0b-4ef8-bb6d-6bb9bd380a77",
+      chatId: "d0eebc99-9c0b-4ef8-bb6d-6bb9bd380a44",
+      senderId: "b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a22",
+      content: "Team, let's discuss the new feature today.",
+      sentAt: "2023-01-04T13:10:00Z"
+    }
+  ])
+  friendship_insertMany(data: [
+    {
+      user1Id: "a0eebc99-9c0b-4ef8-bb6d-6bb9bd380a11",
+      user2Id: "b0eebc99-9c0b-4ef8-bb6d-6bb9bd380a22",
+      status: "accepted",
+      createdAt: "2023-01-05T14:00:00Z"
+    }
+  ])
+}
